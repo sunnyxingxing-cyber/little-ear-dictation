@@ -867,7 +867,7 @@ function openPicker(side,toggle=true){
   rangeSide=side;
   const input=$(side===0?'rangeFromInput':'rangeToInput');
   input.value='';
-  input.placeholder='输入词语、拼音或序号';
+  input.placeholder='';
   $(side===0?'rangeFrom':'rangeTo').setAttribute('aria-expanded','true');
   $('rangeTitle').textContent=side===0?'选择起始词语':'选择结束词语';
   $('rangePicker').hidden=false;
