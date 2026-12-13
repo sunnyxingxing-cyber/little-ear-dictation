@@ -330,6 +330,19 @@ main #listen:not([hidden]){
  body:has(#home:not([hidden])),body:has(#done:not([hidden])){padding:0}
  main:has(#home:not([hidden])),main:has(#done:not([hidden])){border:0;border-radius:0;width:100%}
 }
+
+/* Keep the controls in one flow so short in-app browser viewports cannot overlap. */
+#listen .listening-actions{position:absolute;top:52%;left:0;width:100%;display:flex;flex-direction:column;align-items:center;gap:1.8cqh;z-index:2}
+#listen .listening-actions .foreground{position:static;width:100%;gap:1.4cqh}
+#listen .status{margin:0;font-size:clamp(14px,4.7cqw,19px);line-height:1.3}
+#listen #timer{margin:0;min-width:29cqw;padding:.32em .85em;font-size:clamp(13px,4.4cqw,18px)}
+#listen #audioError{margin:0;font-size:12px;max-width:85%;line-height:1.2}
+#listen .controls{position:static;transform:none;width:72%;height:min(26cqw,12cqh);margin:0;flex:none}
+#listen .controls button{width:min(17cqw,8cqh);height:min(17cqw,8cqh);flex:none;filter:none}
+#listen .controls #toggle{width:min(26cqw,12cqh);height:min(26cqw,12cqh)}
+#listen .controls #toggle[aria-label="继续"]{font-size:min(8cqw,4cqh)}
+#listen #replay{position:static;transform:none;width:min(16cqw,7.5cqh);height:min(16cqw,7.5cqh);flex:none}
+
 </style>
 <main>
 <section id="home" class="home">
@@ -346,8 +359,8 @@ main #listen:not([hidden]){
 <img class="read-pose" data-art="ui-rabbit" alt="拉面兔侧身朗读">
 <img class="sound-rays" data-art="ui-rays" alt="">
 </div></div>
-<div class="foreground"><p class="status" id="status" aria-live="polite"></p><span class="pill" id="timer"></span><p class="error" id="audioError" role="status"></p></div>
-<div class="row controls"><button id="previous" class="round" aria-label="上一词">⏮</button><button id="toggle" class="round primary" aria-label="暂停">Ⅱ</button><button id="next" class="round" aria-label="下一词">⏭</button></div><button id="replay" class="round" aria-label="重听当前词，从头计时"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M23 12a15 15 0 1 1-14 14" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="M25 4 13 13l12 8z" fill="currentColor"/></svg></button>
+<div class="listening-actions"><div class="foreground"><p class="status" id="status" aria-live="polite"></p><span class="pill" id="timer"></span><p class="error" id="audioError" role="status"></p></div>
+<div class="row controls"><button id="previous" class="round" aria-label="上一词">⏮</button><button id="toggle" class="round primary" aria-label="暂停">Ⅱ</button><button id="next" class="round" aria-label="下一词">⏭</button></div><button id="replay" class="round" aria-label="重听当前词，从头计时"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M23 12a15 15 0 1 1-14 14" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="M25 4 13 13l12 8z" fill="currentColor"/></svg></button></div>
 <button id="pullSetup" class="pull-setup" aria-controls="work">打開工作台</button>
 </section>
 <div id="drawerAssembly" tabindex="-1"><div id="drawerStack"><img id="drawerRabbit" data-art="work-rabbit" alt="" hidden>
